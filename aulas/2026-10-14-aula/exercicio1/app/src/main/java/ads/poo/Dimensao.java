@@ -13,11 +13,11 @@ public class Dimensao {
 
     @Override
     public String toString() {
-        return "Dimensao{" +
-                "altura=" + altura +
-                ", largura=" + largura +
-                ", profundidade=" + profundidade +
-                '}';
+        final StringBuilder sb = new StringBuilder("** Classe Dimensao: **\n");
+        sb.append("\tAltura: ").append(altura).append("\n");
+        sb.append("\tLargura: ").append(largura).append("\n");
+        sb.append("\tProfundidade: ").append(profundidade).append("\n");
+        return sb.toString();
     }
 
     public double getAltura() {

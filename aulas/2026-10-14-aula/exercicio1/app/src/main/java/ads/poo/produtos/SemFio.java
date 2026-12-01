@@ -7,20 +7,22 @@ public class SemFio extends Telefone {
     private int canais;
     private double distanciaOperacao;
 
-    public SemFio(int codigo, String numSerie, String modelo, double peso, Dimensao dimensao, double frequencia, int canais, double distanciaOperacao) {
-        super(codigo, numSerie, modelo, peso, dimensao);
+    public SemFio(int codigo, String numSerie, double peso, double altura, double largura, double profundidade, ETipo tipo, double frequencia, int canais, double distanciaOperacao) {
+        super(codigo, numSerie, peso, altura, largura, profundidade, tipo);
         this.frequencia = frequencia;
         this.canais = canais;
         this.distanciaOperacao = distanciaOperacao;
-
     }
+
 
     @Override
     public String toString() {
-        return super.toString()
-                + "freq: " + this.frequencia + "\n"
-                + "canais:  " + this.canais + "\n"
-                + "distanciaOperacao: " + this.distanciaOperacao + "\n";
+        final StringBuilder sb = new StringBuilder();
+        sb.append(super.toString()).append("\t** Classe Sem Fio: **\n");
+        sb.append("\t\tFrequencia: ").append(frequencia).append("\n");
+        sb.append("\t\tCanais: ").append(canais).append("\n");
+        sb.append("\t\tDistância Operacao: ").append(distanciaOperacao).append("\n\t");
+        return sb.toString();
     }
 
     public double getFrequencia() {

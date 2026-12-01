@@ -1,17 +1,21 @@
 package ads.poo;
 
+import ads.poo.produtos.ETipo;
+import ads.poo.produtos.Pager;
 import ads.poo.produtos.SemFio;
-import ads.poo.produtos.Telefone;
+import ads.poo.produtos.Produto;
+
+import java.util.ArrayList;
 
 public class App {
+    ArrayList<Produto> produtos = new ArrayList<>();
+
     public static void main(String[] args) {
-        Telefone deMesa = new Telefone(1234,"5678abc", "Intelbras", 200, new Dimensao(15,10,5));
+        Produto telefoneSemFio = new SemFio(1,"123", 2.5, 14.2, 5.2, 0.5, ETipo.BOTAO,2.4,30,200);
+        Produto pager = new Pager(2, "456", 4, 3, 2.5, 3, 5);
 
-        SemFio pessoal = new SemFio(9876, "543abc", "Nokia", 5,new Dimensao(20,10,5), 2.4, 30, 200);
-
-        IO.println(deMesa);
-
-        IO.println(pessoal);
+        System.out.println(telefoneSemFio);
+        System.out.println(pager);
 
     }
 }

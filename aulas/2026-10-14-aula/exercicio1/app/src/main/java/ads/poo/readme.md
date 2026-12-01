@@ -3,26 +3,45 @@ classDiagram
     direction BT
     
     class Produto{
-        -codigo: int
+        - codigo: int
+        - numSerie: int
+        - modelo: String
+        - peso: double
+        - dimensao: Dimensao
+        + Produto()
     }
     
+    class Dimensao {
+        - altura : int
+        - largura : int
+        - profundidade : int
+    }
     
     class Telefone{
-        - disco: boolean
-        - codigo: String
-        # modelo
-        + telefone()
-    }
-    
-    class Pager{
-        -numLinhasDisplay: int
+        tipo: ETipo 
     }
     
     class SemFio{
-        
+        - frequencia: double
+        - canais: int
+        - distanciaOperacao: double
     }
     
-    Telefone --|> Produto
-    Pager --|> Produto
-    SemFio --|> Telefone
+    class ETipo{
+        <<enumeration>>
+        BOTAO
+        DISCO
+    }
+    
+    class Pager{
+        - numLinhasDisplay: int
+    }
+
+direction LR
+
+    Produto *--> Dimensao
+    Produto <|-- Telefone
+    Telefone <|-- SemFio
+    Telefone --> ETipo
+    Produto <|-- Pager
 ```
